@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+/* If you don't have line-clamp util available in Tailwind, include a small fallback */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}

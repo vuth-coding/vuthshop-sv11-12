@@ -1,0 +1,110 @@
+<!-- Loading skeleton -->
+<div *ngIf="loading" class="max-w-5xl mx-auto p-6">
+  <div class="animate-pulse grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="h-96 bg-gray-200 rounded-lg"></div>
+    <div class="space-y-4">
+      <div class="h-8 bg-gray-200 rounded w-3/4"></div>
+      <div class="h-6 bg-gray-200 rounded w-1/4"></div>
+      <div class="h-40 bg-gray-200 rounded"></div>
+      <div class="h-12 bg-gray-200 rounded w-1/2"></div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && product" class="max-w-5xl mx-auto p-6">
+  <nav class="text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+    <ol class="flex gap-2 items-center">
+      <li><a routerLink="/" class="hover:underline">Home</a></li>
+      <li>›</li>
+      <li><a [routerLink]="['/category', product.category]" class="hover:underline">{{ product.category }}</a></li>
+      <li>›</li>
+      <li class="text-gray-700">{{ product.title | slice:0:40 }}{{ product.title.length > 40 ? '…' : '' }}</li>
+    </ol>
+  </nav>
+
+  <div class="bg-white shadow-lg rounded-2xl mt-2 grid grid-cols-1 md:grid-cols-2 gap-8 p-6">
+    <div class="flex flex-col gap-4 items-center">
+      <div class="bg-gray-50 rounded-lg flex items-center justify-center p-4 h-96 border">
+        <img
+          [src]="product.image"
+          [alt]="product.title"
+          loading="lazy"
+          (error)="onImageError($event)"
+          class="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">{{ product.title }}</h1>
+
+        <div class="flex items-center gap-4 mb-4">
+          <div class="text-2xl font-bold text-blue-600">{{ product.price | currency }}</div>
+          <div class="text-sm text-gray-500">{{ product.price | toKHR }}</div>
+          <div class="ml-auto flex items-center gap-2 text-sm text-yellow-500">
+            <span class="text-lg">★</span>
+            <span class="text-gray-700 text-sm">{{ product.rating?.rate ?? '—' }}</span>
+            <span class="text-gray-400">({{ product.rating?.count ?? 0 }})</span>
+          </div>
+        </div>
+
+        <p class="text-gray-700 mb-4">{{ product.description }}</p>
+
+        <div class="flex gap-3 mb-4 flex-wrap">
+          <span class="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full">Fast Shipping</span>
+          <span class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">30-day returns</span>
+          <span class="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full">Category: {{ product.category }}</span>
+        </div>
+
+        <details class="text-sm text-gray-600">
+          <summary class="cursor-pointer font-medium mb-2">More details</summary>
+          <div class="mt-2">
+            <p>Placeholder for additional product specs, materials, care instructions, etc.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4 mt-6">
+        <div class="flex items-center border rounded-lg overflow-hidden">
+          <button (click)="decreaseQuantity()" aria-label="Decrease quantity" class="px-3 py-2 bg-gray-100 hover:bg-gray-200">-</button>
+          <span class="px-4">{{ quantity }}</span>
+          <button (click)="increaseQuantity()" aria-label="Increase quantity" class="px-3 py-2 bg-gray-100 hover:bg-gray-200">+</button>
+        </div>
+
+        <button
+          (click)="addToCart()"
+          class="flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
+        >
+          <span class="text-lg">🛒</span>
+          <span>Add to Cart</span>
+        </button>
+
+        <button class="px-4 py-3 border rounded-lg text-gray-700 hover:bg-gray-50" (click)="addToWishlist()">
+          🤍 Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && product" class="fixed bottom-4 left-0 right-0 px-4 md:hidden pointer-events-none">
+  <div class="max-w-5xl mx-auto pointer-events-auto flex items-center gap-3 bg-white shadow-lg rounded-xl p-3">
+    <div class="flex items-center gap-3">
+      <img [src]="product.image" class="w-12 h-12 object-contain" (error)="onImageError($event)" alt="" />
+    </div>
+
+    <div class="flex-1">
+      <div class="text-sm text-gray-700 font-medium line-clamp-1">{{ product.title }}</div>
+      <div class="text-sm text-blue-600 font-semibold">{{ (product.price * quantity) | currency }}</div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button (click)="decreaseQuantity()" class="px-3 py-2 bg-gray-100 rounded-lg">-</button>
+      <div class="px-3">{{ quantity }}</div>
+      <button (click)="increaseQuantity()" class="px-3 py-2 bg-gray-100 rounded-lg">+</button>
+    </div>
+
+    <button (click)="addToCart()" class="ml-3 bg-green-600 text-white px-4 py-2 rounded-lg">Add</button>
+  </div>
+</div>

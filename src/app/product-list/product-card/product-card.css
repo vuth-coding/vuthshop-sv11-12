@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+/* small accessibility focus ring */
+:host:focus {
+  outline: 3px solid rgba(59,130,246,0.25);
+  outline-offset: 2px;
+}
+
+/* ensure the image container doesn't shrink */
+img {
+  max-height: 100%;
+  max-width: 100%;
+}
