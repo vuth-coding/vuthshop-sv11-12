@@ -109,16 +109,20 @@ export class Cart {
 
   checkoutSelected() {
     const selectedItems = this.cartItems.filter(i => this.selected.has(String(i.product.id)));
-    if (selectedItems.length === 0) return;
+    if (selectedItems.length === 0) {
+      // optionally show a message/toast
+      alert('Please select at least one item to checkout.');
+      return;
+    }
 
-    // Option A: navigate to checkout and pass items via state (simple example)
-    this.router.navigate(['/checkout'], { state: { items: selectedItems }});
-
-    // Option B: keep checkout generic and the checkout page should read cartService.getCart() or cart$.
-    // You can implement whichever flow fits your app.
+    // send only product ids (lightweight). We will rehydrate on Checkout.
+    const selectedIds = selectedItems.map(i => String(i.product.id));
+    this.router.navigate(['/checkout'], { state: { selectedIds } });
   }
 
   trackById(index: number, item: CartItem) {
     return String(item.product.id);
   }
+
+  protected readonly String = String;
 }
